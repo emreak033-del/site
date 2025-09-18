@@ -1,0 +1,282 @@
+:root {
+  --bg: #0f1022;
+  --card: #111327;
+  --accent: #ff6b9a;
+  --muted: #bfc5d6;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  font-family: "Dancing Script", cursive;
+
+  margin: 0;
+
+  background: radial-gradient(
+      1200px 600px at 10% 10%,
+      rgba(255, 107, 154, 0.12),
+      transparent
+    ),
+    radial-gradient(
+      800px 400px at 90% 90%,
+      rgba(106, 90, 255, 0.06),
+      transparent
+    ),
+    var(--bg);
+  color: #e9eef9;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+h1 {
+
+  font-size: 3em;
+  color: #d099be; /* Romantik bir renk */
+}
+p {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 1.5em;
+  color: #f5a5a5;
+}
+#loveScoreBox {
+      margin-top: 25px;
+      font-size: 25px;
+      font-weight: bold;
+      color: #ffe5ec;
+      opacity: 0;
+      transition: opacity 0.8s ease;}
+        #loveQuoteBox {
+      margin-top: 25px;
+      font-size: 22px;
+      font-style: italic;
+      max-width: 600px;
+      line-height: 1.6;
+      opacity: 0;
+      transition: opacity 1s ease;}
+
+/* Card */
+.card {
+  width: 100%;
+  max-width: 980px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.01)
+  );
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(2, 6, 23, 0.6);
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 107, 154, 0.06);
+}
+
+/* Top section */
+.top {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+.avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 18px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 107, 154, 0.12),
+    rgba(106, 90, 255, 0.08)
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 28px;
+  color: var(--muted);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  overflow: hidden;
+}
+.info h1 {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: 0.2px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.sub {
+  color: var(--muted);
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+/* Typewriter */
+.typewriter {
+  display: inline-block;
+  overflow: hidden;
+  border-right: 3px solid rgba(233, 238, 249, 0.14);
+  white-space: nowrap;
+  animation: typing 3s steps(30, end), blink-caret 0.75s step-end infinite;
+}
+@keyframes typing {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+@keyframes blink-caret {
+  50% {
+    border-color: transparent;
+  }
+}
+
+/* Counter */
+.counter {
+  margin-left: auto;
+  text-align: right;
+}
+.count-num {
+  font-size: 20px;
+  font-weight: 700;
+}
+.count-label {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Buttons */
+.controls {
+  margin-top: 18px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.btn {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 0;
+  background: linear-gradient(90deg, var(--accent), #6b8cff);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(106, 90, 255, 0.12);
+  transition: transform 0.18s;
+}
+.btn:active {
+  transform: translateY(2px);
+}
+.btn.secondary {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: var(--muted);
+  box-shadow: none;
+}
+
+/* Gallery */
+.gallery {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.thumb {
+  border-radius: 10px;
+  overflow: hidden;
+  height: 110px;
+  cursor: pointer;
+  background: #151628;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 13px;
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.02);
+}
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(3, 6, 18, 0.6);
+}
+.modal.open {
+  display: flex;
+}
+.modal .imgwrap {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 18px 50px rgba(2, 6, 23, 0.8);
+}
+.modal img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+
+/* Surprise notes */
+.note {
+  margin-top: 18px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), transparent);
+  border-radius: 12px;
+  padding: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  color: var(--muted);
+}
+
+/* Floating hearts canvas overlay */
+#hearts {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Footer */
+.footer {
+  font-family: 'Times New Roman', Times, serif;
+  margin-top: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+.small-heart {
+  color: var(--accent);
+  font-size: 16px;
+  margin-left: 6px;
+}
+
+/* Responsive */
+@media (max-width: 720px) {
+  .top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .counter {
+    margin-left: 0;
+  }
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
